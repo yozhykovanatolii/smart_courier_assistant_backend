@@ -39,7 +39,16 @@ class Order(Base):
     longitude = Column(Float, nullable=False)
     delivery_by = Column(DateTime, nullable=False)
     bottle_quantity = Column(Integer, nullable=False)
-    courier_comment = Column(String, default=None, nullable=True)
-    confirmed_at = Column(DateTime, default=None, nullable=True)
-    order_photos_url = Column(ARRAY(String), default=None, nullable=True)
     order_index = Column(Integer, default=0, nullable=False)
+    
+    
+class DeliveryConfirmation(Base):
+    __tablename__ = 'delivery_confirmations'
+    
+    order_id = Column(Integer, ForeignKey('orders.id', ondelete='CASCADE'), unique=True, nullable=False)
+    delivery_type = Column(String(20), nullable=False)
+    empties_collected = Column(Integer, default=0, nullable=False)
+    latitude = Column(Float, nullable=False)
+    longitude = Column(Float, nullable=False)
+    order_photos_url = Column(ARRAY(String), default=None, nullable=True)
+    confirmed_at = Column(DateTime, default=datetime.now, nullable=False)
