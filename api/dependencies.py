@@ -8,6 +8,7 @@ from clients.open_route_client import OpenRouteClient
 from database.postgresql import get_postgresql_db
 from redis.asyncio import Redis
 from database.redis import get_redis
+from repositories.delivery_confirmation_repository import DeliveryConfirmationRepository
 from repositories.order_repository import OrderRepository
 from repositories.otp_repository import OtpRepository
 from repositories.route_repository import RouteRepository
@@ -29,6 +30,9 @@ def get_route_repository(db: DatabaseSession):
 
 def get_user_repository(db: DatabaseSession):
     return UserRepository(db)
+
+def get_confirmation_repository(db: DatabaseSession):
+    return DeliveryConfirmationRepository(db)
 
 def get_otp_repository(redis: RedisDependency):
     return OtpRepository(redis)
@@ -54,8 +58,8 @@ async def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], user_S
 def get_auth_service(user_repository: UserRepositoryDependency):
     return AuthService(user_repository)
 
-def get_order_service(order_repository: OrderRepositoryDependency, route_repository: RouteRepositoryDependency):
-    return OrderService(route_repository, order_repository)
+def get_order_service(order_repository: OrderRepositoryDependency, route_repository: RouteRepositoryDependency, confirmation_repository: ConfirmationRepositoryDependency):
+    return OrderService(route_repository, order_repository, confirmation_repository)
 
 def get_route_service(order_repository: OrderRepositoryDependency, route_repository: RouteRepositoryDependency, open_route_client: OpenRouteClientDependency, chat_gpt_client: ChatGptClientDependency):
     return RouteService(route_repository, order_repository, open_route_client, chat_gpt_client)
@@ -66,6 +70,7 @@ def get_storage_service(supabase_storage_client: SupabaseStorageClientDependency
 DatabaseSession = Annotated[AsyncSession, Depends(get_postgresql_db)]
 RedisDependency = Annotated[Redis, Depends(get_redis)]
 OtpRepositoryDependency = Annotated[OtpRepository, Depends(get_otp_repository)]
+ConfirmationRepositoryDependency = Annotated[DeliveryConfirmationRepository, Depends(get_confirmation_repository)]
 UserRepositoryDependency = Annotated[UserRepository, Depends(get_user_repository)]
 OrderRepositoryDependency = Annotated[OrderRepository, Depends(get_order_repository)]
 RouteRepositoryDependency = Annotated[RouteRepository, Depends(get_route_repository)]

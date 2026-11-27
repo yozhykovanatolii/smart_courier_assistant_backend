@@ -5,7 +5,7 @@ class DeliveryConfirmationRepository:
     def __init__(self, db: AsyncSession):
         self.__db = db
         
-    async def create_delivery_confirmation(self, order_id: int, delivery_type: str, empties_collected: int, latitude: float, longitude: float, order_photos_url: list[str] | None = None):
+    async def create_delivery_confirmation(self, order_id: int, delivery_type: str, empties_collected: int, latitude: float, longitude: float, order_photos_url: list[str]):
         db_confirmation = DeliveryConfirmation(
             order_id=order_id,
             delivery_type=delivery_type,
