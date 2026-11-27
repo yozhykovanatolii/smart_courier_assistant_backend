@@ -1,3 +1,4 @@
+from enum import Enum
 from pydantic import BaseModel, Field, ConfigDict
 from datetime import datetime, time
 from schemas.validators import AddressStr, FullNameStr
@@ -31,10 +32,17 @@ class OrderInfoSchema(BaseModel):
     order_photos_url: list[str] | None
     order_index: int
     
+class DeliveryType(str, Enum):
+    HANDED = "handed"
+    LEFT_AT_DOOR = "left_at_door"
+    FAILED = "failed"
+    
 class OrderDeliveryProofSchema(BaseModel):
-    courier_comment: str = Field(min_length=1, max_length=200)
-    confirmed_at: datetime
+    delivery_type: DeliveryType
     order_photos_url: list[str] = Field(min_length=1)
+    empties_collected: int = Field(ge=0)
+    latitude: float
+    longitude: float
     
 class OrderOptimizationSchema(BaseModel):
     id: int
