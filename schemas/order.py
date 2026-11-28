@@ -27,9 +27,6 @@ class OrderInfoSchema(BaseModel):
     latitude: float
     longitude: float
     bottle_quantity: int
-    courier_comment: str | None
-    confirmed_at: datetime | None
-    order_photos_url: list[str] | None
     order_index: int
     
 class DeliveryType(str, Enum):

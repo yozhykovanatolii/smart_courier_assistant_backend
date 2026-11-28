@@ -36,4 +36,4 @@ async def get_today_orders(order_service: OrderServiceDependency, current_user: 
 @order_router.patch('/{order_id}/proof-delivery', status_code = status.HTTP_200_OK)
 async def proof_delivery_order(order_id: int, order_delivery_proof: OrderDeliveryProofSchema, order_Service: OrderServiceDependency, current_user: CurrentUser):
     await order_Service.proof_delivery_order(current_user.id, order_id, order_delivery_proof) 
-    return {'message': 'Success proving delivery of the order'}   
+    return {'message': 'Success proving delivery of the order'}
