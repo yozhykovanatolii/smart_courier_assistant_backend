@@ -2,6 +2,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from models import Order
 from schemas.order import OrderSaveSchema, OrderOptimizationSchema
 from sqlalchemy import Update, select
+from sqlalchemy.orm import noload, joinedload
 
 class OrderRepository:
     def __init__(self, db: AsyncSession):
@@ -30,11 +31,11 @@ class OrderRepository:
         await self.__db.commit()
         
     async def get_active_orders_by_route_id(self, route_id: int):
-        query = select(Order).where(Order.route_id == route_id, Order.status == 'Active')
+        query = select(Order).where(Order.route_id == route_id, Order.status == 'Active').options(noload(Order.proof_delivery))
         result = await self.__db.execute(query)
         return result.scalars().all()
     
     async def get_orders_by_route_id(self, route_id: int):
-        query = select(Order).where(Order.route_id == route_id)
+        query = select(Order).where(Order.route_id == route_id).options(joinedload(Order.proof_delivery))
         result = await self.__db.execute(query)
         return result.scalars().all()
