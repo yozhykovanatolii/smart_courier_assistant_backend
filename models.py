@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Float, Boolean
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.orm import DeclarativeBase, relationship
 from sqlalchemy.dialects.postgresql import ARRAY
 from datetime import datetime
 
@@ -40,6 +40,11 @@ class Order(Base):
     delivery_by = Column(DateTime, nullable=False)
     bottle_quantity = Column(Integer, nullable=False)
     order_index = Column(Integer, default=0, nullable=False)
+    proof_delivery = relationship(
+        "DeliveryConfirmation",
+        uselist=False,
+        lazy='raise'
+    )
     
     
 class DeliveryConfirmation(Base):

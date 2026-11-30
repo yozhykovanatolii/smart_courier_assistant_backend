@@ -3,7 +3,8 @@ from exceptions.resource_not_found_exception import OrderNotFoundException, Rout
 from repositories.delivery_confirmation_repository import DeliveryConfirmationRepository
 from repositories.order_repository import OrderRepository
 from repositories.route_repository import RouteRepository
-from schemas.order import DeliveryType, OrderSaveSchema, OrderInfoSchema, OrderDeliveryProofSchema
+from schemas.order import OrderSaveSchema, OrderInfoSchema
+from schemas.proof_delivery import DeliveryType, OrderDeliveryProofSchema
 
 class OrderService:
     def __init__(self, route_repository: RouteRepository, order_repository: OrderRepository, confirmation_repository: DeliveryConfirmationRepository):

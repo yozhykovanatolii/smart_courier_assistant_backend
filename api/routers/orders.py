@@ -1,7 +1,8 @@
 from typing import Annotated
 from fastapi import APIRouter, Depends, status
 from api.dependencies import get_current_user, get_order_service
-from schemas.order import OrderSaveSchema, OrderDeliveryProofSchema
+from schemas.order import OrderSaveSchema
+from schemas.proof_delivery import OrderDeliveryProofSchema
 from schemas.user import UserInfoSchema
 from services.order_service import OrderService
 
