@@ -3,14 +3,6 @@ import pytest
 from sqlalchemy import select
 from models import User
 from security import get_password_hash
-from taskiq_app import send_email_letter
-
-
-@pytest.fixture
-def mock_send_email(monkeypatch):
-    mock_kiq = AsyncMock()
-    monkeypatch.setattr(send_email_letter, "kiq", mock_kiq)
-    return mock_kiq
 
 
 @pytest.mark.asyncio(loop_scope="session")

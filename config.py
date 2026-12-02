@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     smtp_password: str
     cache_redis_url: str
     broker_redis_url: str
+    test_redis_url: str
     
     model_config = SettingsConfigDict(env_file=".env")
     
