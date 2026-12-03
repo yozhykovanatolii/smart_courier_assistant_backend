@@ -10,7 +10,7 @@ order_router = APIRouter(prefix='/orders')
 OrderServiceDependency = Annotated[OrderService, Depends(get_order_service)]
 CurrentUser = Annotated[UserInfoSchema, Depends(get_current_user)]
 
-@order_router.post('', status_code = status.HTTP_200_OK)
+@order_router.post('', status_code = status.HTTP_201_CREATED)
 async def create_order(order_save: OrderSaveSchema, order_service: OrderServiceDependency, current_user: CurrentUser):
     await order_service.add_order(current_user.id, order_save)
     return {'message': 'Success creating of the order'}
