@@ -13,7 +13,7 @@ def calculate_eta_by_duration(duration: list[float], orders: list[OrderOptimizat
     for order, route_duration in zip(orders, duration):
         service_seconds = calculate_service(order.bottle_quantity)
         eta = start_time + timedelta(seconds=route_duration) + timedelta(seconds=service_seconds)
-        delivery_risk = _get_delivery_risk_by_eta(eta, order.delivery_by)
+        delivery_risk = get_delivery_risk_by_eta(eta, order.delivery_by)
         updated_orders.append(
         {
             'id': order.id,
@@ -34,7 +34,7 @@ def calculate_eta_by_arrival(steps: list[dict], orders: list[OrderOptimizationSc
         order = order_by_id[step["id"]]
         arrival_seconds = step.get("arrival", 0)
         eta = start_time + timedelta(seconds=arrival_seconds)
-        delivery_risk = _get_delivery_risk_by_eta(eta, order.delivery_by)
+        delivery_risk = get_delivery_risk_by_eta(eta, order.delivery_by)
         updates.append(
         {
             'id': order.id,
@@ -47,7 +47,7 @@ def calculate_eta_by_arrival(steps: list[dict], orders: list[OrderOptimizationSc
     return updates
             
             
-def _get_delivery_risk_by_eta(eta: datetime, delivery_by: datetime):
+def get_delivery_risk_by_eta(eta: datetime, delivery_by: datetime):
     difference = delivery_by - eta
     difference_minutes = difference.total_seconds() / 60
     if difference_minutes >= 5:

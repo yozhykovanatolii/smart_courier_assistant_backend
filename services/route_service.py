@@ -57,13 +57,13 @@ class RouteService:
         return [RouteInfoSchema.model_validate(db_route) for db_route in db_routes]
     
     async def analyze_route(self, courier_id: int, route_analysis: RouteAnalysisSchema):
-        db_route = self.__route_repository.get_today_route_by_courier_id(courier_id)
+        db_route = await self.__route_repository.get_today_route_by_courier_id(courier_id)
         if db_route is None:
             raise AccessDeniedException()
         prompt = self.__generate_prompt(route_analysis)
         route_recommendation = await self.__chat_gpt_client.generate_recommendations(prompt, route_analysis.language_code)
         db_route.recommendation = route_recommendation
-        self.__route_repository.update_route(db_route)
+        await self.__route_repository.update_route(db_route)
         return route_recommendation
     
     async def get_route_today_recommendation(self, courier_id: int):
@@ -90,7 +90,7 @@ class RouteService:
         {
             'id': order.id,
             'location': [order.longitude, order.latitude],
-            'service': calculate_service(order.bottle_quantity, order.floor),
+            'service': calculate_service(order.bottle_quantity),
         }
         for order in orders
     ]
