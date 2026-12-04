@@ -103,6 +103,12 @@ POSTGRES_HOST=postgres
 POSTGRES_PORT=5432
 POSTGRES_DB=smart_courier_assistant
 POSTGRES_USER=postgres
+TEST_POSTGRES_DB=smart_courier_assistant_test
+
+# Redis
+CACHE_REDIS_URL=redis://redis:6379/0
+BROKER_REDIS_URL=redis://redis:6379/1
+TEST_REDIS_URL=redis://redis:6379/2
 ```
 
 3. Run the application
