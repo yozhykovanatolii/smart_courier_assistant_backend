@@ -27,13 +27,14 @@ It also integrates with external services for route calculation, AI recommendati
 ## 🛠 Tech Stack
 
 **Core Framework**
-- **FastAPI** – Web framework for building the REST API 
-- **Python** – Programming language    
+- **FastAPI** – Web framework for building the REST API
+- **Python** – Programming language
 
 **Database**
 - **PostgreSQL** – Relational database
 - **SQLAlchemy** – ORM and database interaction
 - **asyncpg** – Asynchronous PostgreSQL driver
+- **Redis** – In-memory NoSQL database for temporary data storage and task queue infrastructure
 
 **Validation & Configuration**
 - **Pydantic** – Data validation and serialization
@@ -46,6 +47,9 @@ It also integrates with external services for route calculation, AI recommendati
 **Infrastructure**
 - **Docker** – Containerization
 - **Docker Compose** – Multi-container application setup
+
+**Testing**
+- **pytest** – Testing framework for unit and integration tests
 
 **External Services**
 - **Supabase Storage** – File storage for user uploads and media management
