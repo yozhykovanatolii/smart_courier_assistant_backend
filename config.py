@@ -13,13 +13,11 @@ class Settings(BaseSettings):
     postgres_db: str
     test_postgres_db: str
     postgres_user: str
-    smtp_host: str
-    smtp_port: int
-    smtp_user: str
-    smtp_password: str
     cache_redis_url: str
     broker_redis_url: str
     test_redis_url: str
+    resend_api_key: str
+    email_from: str
     
     model_config = SettingsConfigDict(env_file=".env")
     
