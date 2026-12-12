@@ -1,0 +1,39 @@
+name: CI
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Prepare .env file
+        run: cp .env.example .env
+
+      - name: Build app
+        run: docker compose build backend
+
+      - name: Start databases
+        run: docker compose up -d --wait postgres redis
+
+      - name: Create test database
+        run: docker compose exec -T postgres psql -U postgres -c "CREATE DATABASE smart_courier_assistant_test;"
+
+      - name: Run tests
+        run: docker compose run --rm backend pytest
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v

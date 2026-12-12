@@ -1,23 +1,22 @@
-from email.message import EmailMessage
+import resend
 from config import settings
-import aiosmtplib
+
+resend.api_key = settings.resend_api_key
 
 async def send_verification_letter(recipient_email: str, otp_code: str):
-    message = EmailMessage()
-    message['From'] = settings.smtp_user
-    message["To"] = recipient_email
-    message["Subject"] = "Verify Your Email Address"
-    message.set_content(
-        f"""
-        Verify your email address.
-
-        Your verification code is: {otp_code}
-
-        This code expires in 5 minutes.
-
-        If you didn't create an account, you can safely ignore this email.
-        
-        Smart Courier Assistant Team
-        """
-    )
-    await aiosmtplib.send(message, hostname=settings.smtp_host, use_tls=True, port=settings.smtp_port, username=settings.smtp_user, password=settings.smtp_password)
+    html_content = f"""
+    <div style="font-family: Arial, sans-serif; color: #333; line-height: 1.5;">
+        <p>Verify your email address.</p>
+        <p>Your verification code is: <strong style="font-size: 20px; letter-spacing: 2px;">{otp_code}</strong></p>
+        <p>This code expires in 5 minutes.</p>
+        <p style="color: #666; font-size: 13px;">If you didn't create an account, you can safely ignore this email.</p>
+        <br>
+        <p>Smart Courier Assistant Team</p>
+    </div>
+    """
+    await resend.Emails.send_async({
+        "from": settings.email_from,
+        "to": [recipient_email],
+        "subject": "Verify Your Email Address",
+        "html": html_content,
+    })

@@ -35,7 +35,7 @@ async def test_refresh_token_wrong_type_raises_exception(auth_service, mock_user
         
 @pytest.mark.asyncio
 async def test_refresh_token_user_not_found_raises_exception(auth_service, mock_user_repository):
-    token = create_token(token_data = {'sub': '1'}, expires_time_minutes = 43200, token_type = 'access')
+    token = create_token(token_data = {'sub': '1'}, expires_time_minutes = 43200, token_type = 'refresh')
     mock_user_repository.get_user_by_id.return_value = None
     with pytest.raises(UserNotFoundException):
         await auth_service.refresh_token(token)
