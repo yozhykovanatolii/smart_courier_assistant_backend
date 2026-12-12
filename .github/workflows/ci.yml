@@ -28,6 +28,9 @@ jobs:
       - name: Start databases
         run: docker compose up -d --wait postgres redis
 
+      - name: Create test database
+        run: docker compose exec -T postgres psql -U postgres -c "CREATE DATABASE smart_courier_assistant_test;"
+
       - name: Run tests
         run: docker compose run --rm backend pytest
 
