@@ -55,8 +55,6 @@ class OrderService:
     
     async def get_orders_by_route_id(self, route_id: int):
         db_orders = await self.__order_repository.get_orders_by_route_id(route_id)
-        if not db_orders:
-            raise OrderNotFoundException()
         return [OrderInfoSchema.model_validate(db_order) for db_order in db_orders]
     
     async def proof_delivery_order(self, user_id: int, order_id: int, order_delivery_proof: OrderDeliveryProofSchema):
