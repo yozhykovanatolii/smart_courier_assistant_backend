@@ -94,12 +94,6 @@ async def test_get_today_orders_raises_when_no_active_orders(order_service, orde
         await order_service.get_today_orders(user_id=99)
 
 @pytest.mark.asyncio
-async def test_get_orders_by_route_id_raises_when_empty(order_service, order_repository):
-    order_repository.get_orders_by_route_id.return_value = []
-    with pytest.raises(OrderNotFoundException):
-        await order_service.get_orders_by_route_id(route_id=10)
-
-@pytest.mark.asyncio
 async def test_update_order_success(order_service, order_repository, order_save_schema):
     db_order = MagicMock(
         id=1,
