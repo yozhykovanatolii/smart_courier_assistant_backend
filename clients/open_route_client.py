@@ -9,7 +9,7 @@ class OpenRouteClient:
     async def optimize_route(self, jobs: list[dict], courier_coordinates: list[float]):
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                "https://api.openrouteservice.org/optimization",
+                "https://api.heigit.org/vroom/v0",
                 headers={
                     "Authorization": f'{self.__api_key}',
                     "Content-Type": "application/json",
@@ -34,7 +34,7 @@ class OpenRouteClient:
     async def get_locations_duration(self, locations: list[list[float]]):
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                "https://api.openrouteservice.org/v2/matrix/driving-car",
+                "https://api.heigit.org/openrouteservice/v2/matrix/driving-car",
                 headers={
                     "Authorization": f'{self.__api_key}',
                     "Content-Type": "application/json",
@@ -56,7 +56,7 @@ class OpenRouteClient:
     async def get_route_polyne(self, coordinates: list[list[float]]):
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                "https://api.openrouteservice.org/v2/directions/driving-car/geojson",
+                "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson",
                 headers={
                     "Authorization": f'{self.__api_key}',
                     "Content-Type": "application/json",
