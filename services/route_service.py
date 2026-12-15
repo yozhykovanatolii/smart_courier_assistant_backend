@@ -20,7 +20,7 @@ class RouteService:
         if db_route is None:
             raise AccessDeniedException()
         route_orders = route_optimization.orders
-        has_undefined_risk = any(order.delivery_risk == 'Uknown' for order in route_orders)
+        has_undefined_risk = any(order.delivery_risk == 'Unknown' for order in route_orders)
         courier_coordinates = [route_optimization.courier_longitude, route_optimization.courier_latitude]
         updated_orders = []
         if has_undefined_risk:

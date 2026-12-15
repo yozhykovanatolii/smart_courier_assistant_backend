@@ -86,7 +86,7 @@ async def test_optimize_today_route_success(
                 "longitude": 35.1396,
                 "delivery_by": "2026-12-04T18:00:00Z",
                 "bottle_quantity": 2,
-                "delivery_risk": "Uknown",
+                "delivery_risk": "Unknown",
                 "planned_eta": "2026-12-04T15:00:00Z",
                 "order_index": 0,
             }
@@ -101,7 +101,7 @@ async def test_optimize_today_route_success(
 
     db_session.expire_all()
     updated_order = await db_session.scalar(select(Order).where(Order.id == order_id))
-    assert updated_order.delivery_risk != "Uknown"
+    assert updated_order.delivery_risk != "Unknown"
 
 @pytest.mark.asyncio
 async def test_optimize_today_route_without_route_returns_403(async_client, authorized_courier):

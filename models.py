@@ -32,7 +32,7 @@ class Order(Base):
     route_id = Column(Integer, ForeignKey('routes.id'), nullable=False)
     client_full_name = Column(String, nullable=False)
     client_phone_number = Column(String, nullable=False)
-    delivery_risk = Column(String, default = 'Uknown')
+    delivery_risk = Column(String, default = 'Unknown')
     status = Column(String, default = 'Active')
     planned_eta = Column(DateTime, default = datetime.now)
     address = Column(String, nullable=False)
