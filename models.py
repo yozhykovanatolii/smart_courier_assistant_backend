@@ -15,6 +15,7 @@ class User(Base):
     phone_number = Column(String, nullable=False)
     avatar_url = Column(String, nullable=False)
     is_verified = Column(Boolean, default = False, nullable=False)
+    created_at = Column(DateTime, default = datetime.now)
     
     
 class Route(Base):
