@@ -1,3 +1,4 @@
+from datetime import datetime
 from exceptions.access_denied_exception import EmailNotVerifiedException
 from exceptions.authentication_exception import PasswordNotVerifiedException, TokenTypeException, UserNotFoundException
 from exceptions.email_already_used_exception import EmailAlreadyUsedException
@@ -21,6 +22,7 @@ class AuthService:
                 "phone_number": user_register.phone_number,
                 "full_name": user_register.full_name,
                 "password": new_password,
+                "created_at": datetime.now(),
             })
             return
         user_register.password = get_password_hash(user_register.password)
