@@ -44,7 +44,7 @@ services:
       - .env
     environment:
       - PYTHONUNBUFFERED=1
-    command: taskiq worker taskiq_app:broker
+    command: taskiq worker workers.taskiq_app:broker
     depends_on:
         redis:
           condition: service_healthy
