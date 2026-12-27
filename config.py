@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     test_redis_url: str
     resend_api_key: str
     email_from: str
+    sentry_dsn: str
     
     model_config = SettingsConfigDict(env_file=".env")
     
