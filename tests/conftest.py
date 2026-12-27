@@ -9,7 +9,7 @@ from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, Asyn
 from database.postgresql import get_postgresql_db
 from database.redis import get_redis
 from main import app
-from taskiq.taskiq_app import send_email_letter
+from workers.taskiq_app import send_email_letter
 
 @pytest_asyncio.fixture(scope='session', autouse=True) 
 async def setup_test_db():

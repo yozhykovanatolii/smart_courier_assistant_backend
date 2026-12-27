@@ -6,7 +6,7 @@ from schemas.token import TokenSchema
 from schemas.user import UserRegisterSchema, UserLoginSchema
 from services.auth_service import AuthService
 from services.otp_service import OtpService
-from taskiq.taskiq_app import send_email_letter
+from workers.taskiq_app import send_email_letter
 
 auth_router = APIRouter(prefix='/auth')
 AuthServiceDependency = Annotated[AuthService, Depends(get_auth_service)]
